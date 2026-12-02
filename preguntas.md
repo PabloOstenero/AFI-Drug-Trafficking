@@ -508,6 +508,81 @@ Historial, direcciones favoritas, búsquedas y otros rastros disponibles.
 
 **Respuesta:**
 
+Hemos buscado los rastros de navegación en Autopsy 4.23.1, en Data Artifacts, y hemos exportado con "Save Table as CSV" las tablas Web History, Web Search, Web Bookmarks y Web Cookies para trabajar con los datos exactos. El único navegador que aparece es Internet Explorer, cuyos ficheros `index.dat` lee Autopsy (columna "Program Name": Internet Explorer Analyzer).
+
+| Artefacto | Entradas |
+|---|---|
+| Web History | 4.134 |
+| Web Search | 366 (215 textos distintos; el resto son los trozos que se guardan mientras se escribe) |
+| Web Bookmarks | 24 |
+| Web Cookies | 120 |
+| Web Downloads y Web Form Autofill | no hay |
+
+![Resumen de artefactos web](capturas/luismi/captura47a.png)
+
+La captura `captura47a` es solo de apoyo y muestra el árbol de Data Artifacts con estos números. El detalle está en los CSV exportados.
+
+Como no hay Web Downloads, no hay descargas registradas por el navegador. Revisando las URL del historial tampoco hay ninguna descarga de un fichero de los que hemos encontrado (`.zip`, `.cab`, `.xls`...); lo único que sale es una actualización del plugin Flash en la caché.
+
+Sobre la atribución a cuentas: de las 4.134 entradas del historial, 3.815 no tienen usuario (son de la caché y del sistema). Las que sí tienen cuenta son 151 de John, 20 de Ian y 40 de Jessy. Las cookies se reparten en 46 de John, 24 de Ian y 50 de Jessy, porque el nombre del fichero lleva la cuenta (`john@...`). Las búsquedas y los favoritos no traen la columna de usuario, así que los hemos atribuido cruzando la hora con las entradas del historial.
+
+Sobre las horas hay que tener cuidado. Las entradas del historial y de las búsquedas, que vienen de `index.dat`, aparecen en Autopsy con la etiqueta CEST, pero comparándolas con otras pruebas ya vistas coinciden con la hora UTC: el acceso directo de Ian a `Emule Known.met.xls` es del 23/04/2013 02:14:01 UTC (apartado 4.4) y el historial lo recoge a las 02:14:01; `Dc1.xls` se movió a la papelera a las 03:09:54 UTC y el historial de Ian registra `known.met` a las 03:09:57; y la cookie de Ian de las 04:15:29 CEST (02:15:29 UTC) cae a los 3 segundos de su visita a msn en el historial (02:15:26). Por eso damos las horas del historial y de las búsquedas tal como salen, entendiéndolas como UTC. Las cookies y los favoritos son fechas de fichero, que sí están en hora de Madrid, y les hemos restado 2 horas. Es una deducción nuestra a partir de estas coincidencias.
+
+**Cuenta John**
+
+La actividad de John va del 23/04/2013 al 01/05/2013. Por orden:
+
+| Fecha y hora (UTC) | Qué aparece |
+|---|---|
+| 23/04 00:50 a 00:58 | Abre en local un fichero `URL download.txt` del escritorio y las fotos y el plano de la carpeta `terrassa store`. Es el mismo minuto en el que se crearon en el volumen `contrasenyas.xls` (00:57:53) y `Contactes.xls` (00:58:27) |
+| 23/04 01:58 a 02:00 | Búsquedas en Google Maps de direcciones de Terrassa (la Rambla y el Parc Vallparadís), de la dirección Gran de Sant Andreu 505 (Barcelona) y de "Mataró Parc" |
+| 23/04 02:01 | Visita la página de licencias de sustancias controladas del Gobierno británico y las de CADCA y el EMCDDA (observatorio europeo de drogas) |
+| 23/04 02:02 a 02:04 | Busca en Google "building drugs at home" y en YouTube "building coca", "building cocaine" y "how to building cocaine"; abre un vídeo (02:04:09) |
+| 23/04 02:04 a 02:07 | Busca "john pastis" en Google, Facebook, eBay y en un foro de motor; en ese foro busca también "drugs" |
+| 24/04 01:59 | Busca "cocaine price", abre una web de precios de cocaína (narcoticnews.com) y busca "price cocaine spain catalonia", con lo que abre un hilo del foro bluelight.ru sobre cocaína en España |
+| 25/04 23:00 a 23:01 | Horarios de "Mataró Parc", el Parc Vallparadís de Terrassa, un artículo de derecho penal, "pena delito trafico de droga", "codigo penal español" y la Wikipedia del Código Penal |
+| 30/04 23:01 a 23:02 | Vuelve a buscar en Google Maps "Mataró Parc" y una dirección del Passeig del Vint-i-Dos de Juliol de Terrassa, y consulta Renfe con Terrassa y Mataró |
+| 01/05 20:03 a 20:05 | eBay, la web de un foro de motor y una categoría de minimotos. La última entrada es de las 20:05:13 |
+
+Con lo anterior sacamos varias cosas. Las búsquedas sobre cómo fabricar cocaína ("building cocaine", "building drugs at home") y sobre su precio en España y Cataluña encajan con lo que ya encontramos en el perfil de John: las fotos de la fabricación de cocaína (apartado 4.2) y el documento `coca.pdf`. Las direcciones y los lugares que busca (Mataró y Terrassa) coinciden con los nombres de las carpetas `mataro store` y `terrassa store` y con las fotos de los almacenes (apartados 4.1 a 4.3); y las consultas de Renfe se pueden leer como un desplazamiento entre esas dos ciudades, aunque es solo una interpretación. Las búsquedas sobre la pena del tráfico de droga y el Código Penal (25/04) indican que quien usaba la cuenta se interesó por las consecuencias legales. Es un indicio de conocimiento, no una confesión.
+
+Una coincidencia más: la última entrada del historial de John es del 01/05/2013 a las 20:05:13 UTC (22:05:13 CEST), y los dos elementos que figuran enviados a la papelera de John en el apartado 4.1 se enviaron ese mismo día hacia las 22:05 CEST. La actividad de navegación y el borrado son seguidos.
+
+En cuanto a la caché, entre los ficheros temporales aparece una imagen (`1[2].png`) que muestra un logotipo con el texto "COCA BREW".
+
+![Imagen "Coca Brew" en la caché](capturas/luismi/captura47b.png)
+
+La captura `captura47b` muestra ese fichero, creado el 23/04/2013 a las 04:03:08 CEST, es decir, las 02:03:08 UTC. Es un segundo antes de la búsqueda en YouTube de "building coca" (02:03:09 UTC), por lo que lo más probable es que se cargara al visitar esos resultados. Por eso lo relacionamos con la cuenta John. No sabemos qué es el logotipo (podría ser un videojuego, un canal o un producto) y por sí solo no prueba nada; lo anotamos como un indicio más que apoya las búsquedas.
+
+Los tres favoritos que no son los que trae Internet Explorer por defecto (21 de los 24 son los de Microsoft, creados el 18/04 al crear los perfiles) se guardaron el 23/04/2013 a las 04:01 CEST (02:01 UTC), el mismo minuto de las visitas de John a estas páginas: CADCA (comunidades sin drogas), el manual del EMCDDA y la página británica de licencias de drogas controladas. Es decir, no solo las visitó sino que las guardó.
+
+Las cookies de la cuenta John confirman las visitas desde otro rastro, porque las escriben las propias webs: hay cookies de `narcoticnews.com` (24/04 01:59:15 UTC), de `bluelight.ru` (24/04 01:59:42 UTC), de `cadca.org`, del EMCDDA, de `terrassa.cat`, `mataro-parc.com`, `renfe.com`, de la web de noticias jurídicas, de eBay y de un foro de motor.
+
+**Cuenta Ian**
+
+| Fecha y hora (UTC) | Qué aparece |
+|---|---|
+| 28/03 03:09:57 | Entrada con `Program Files\eMule\config\known.met`, a los 3 segundos de que `Dc1.xls` pasara a su papelera (03:09:54, apartado 4.4) |
+| 23/04 02:13:56 a 02:14:29 | Busca el programa asociado a las hojas `.xls` y abre `Emule Known.met.xls`, primero con una ruta del disco y después con la de la unidad extraíble (`UOC\agaur`), lo que coincide con el acceso directo del apartado 4.4 |
+| 23/04 02:15:39 a 02:16:20 | Varias búsquedas en Google con términos de contenido sexual que incluyen palabras que hacen referencia a menores de edad |
+| 24/04 01:58:26 a 01:58:46 | Otra búsqueda de foros sobre ese mismo tema y visita a un hilo de un foro con ese tema |
+
+No copiamos las búsquedas literales por su contenido; están en el CSV de Web Search, que se conserva como evidencia. Las horas de las búsquedas de Web Search coinciden con las del historial de Ian, y por eso las atribuimos a su cuenta. Las búsquedas se repiten muchas veces porque Autopsy guarda cada trozo que se va escribiendo.
+
+Este rastro encaja con otros hallazgos de la misma cuenta: la hoja de la lista de eMule que estaba en su papelera (apartado 4.4, con nombres de ficheros que sugieren abuso sexual infantil) y el fichero comprimido de su carpeta `My Pictures` que se describe en el apartado 5. Lo ponemos como un conjunto de indicios que apuntan a una posible conducta distinta del tráfico de drogas, y no como una prueba sobre la persona.
+
+**Cuenta Jessy**
+
+Sus 40 entradas son del 23/04/2013 entre las 02:19 y las 02:24 UTC y son de navegación corriente: portal de MSN, búsquedas de perros y protectoras de animales en Terrassa y programas de televisión de cotilleo (`telecinco.es`, que explica las imágenes de la caché del apartado 5). No hemos encontrado nada relevante para el caso en esta cuenta.
+
+**Limitaciones**
+
+- El historial prueba que se visitó una dirección desde una cuenta de Windows, pero no quién estaba delante del equipo. Las tres cuentas eran administradoras (apartado 3).
+- Las horas de `index.dat` están deducidas (ver arriba). Además hay 67 entradas del historial con la misma hora (30/04/2013 23:01:30 UTC), que corresponde a cuando se actualizó el fichero y no a la hora real de esas visitas; su hora real es la de la primera aparición de cada dirección.
+- Solo hay datos de Internet Explorer; no hay otros navegadores ni historial borrado en Autopsy.
+- Los términos buscados indican interés, pero no prueban que se llegara a realizar la actividad.
+
+Como actuaciones propuestas: conservar los CSV y sus hashes como evidencia, revisar los `index.dat` completos de las tres cuentas y las carpetas de caché, buscar la dirección y las personas que aparecen en las búsquedas ("john pastis", la dirección de Barcelona) en el resto de la documentación del caso y, por el contenido de las búsquedas de Ian, ponerlo en conocimiento de la autoridad judicial para decidir cómo continuar.
 ---
 
 ## 5. Otras posibles conductas delictivas
