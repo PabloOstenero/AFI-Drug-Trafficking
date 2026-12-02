@@ -200,6 +200,28 @@ Archivos eliminados y su recuperación, cuando sea posible.
 
 **Respuesta:**
 
+En Deleted Files aparecen 506 entradas eliminadas. Casi todas son ficheros del sistema, caché de navegación o entradas vacías sin interés.
+
+![Captura 1](<capturas/Pablo/2026-12-02 09_03_50-ArchivosEliminados - Autopsy 4.23.1.png>)
+
+Lo relevante son 20 fotografías en la carpeta $OrphanFiles. Muestran presuntas drogas (polvo blanco, pastillas), paquetes almacenados, su elaboración y su consumo. Sus nombres hacen referencia a almacenes en Mataró y Terrassa.
+
+![Captura 2](<capturas/Pablo/2026-12-02 09_18_12-ArchivosEliminados2 - Autopsy 4.23.1.png>)
+
+Se han recuperado 19. La foto proceso final.jpg está dañada y no se puede ver.
+Cuenta: están asociadas a la cuenta John (SID terminado en -1003) (capturas 3 y 4).
+Ruta original: no se puede saber. Su carpeta de origen (entrada 15704 de la MFT) ya no existe y no coincide con My Pictures ni con mataro store (capturas 5, 6 y 7).
+Fechas: las 20 se copiaron al disco a la vez el 19/06/2013 a las 04:11:24 CEST.
+
+En la papelera de la cuenta John hay dos elementos borrados, recuperados completos. Su ruta original aparece en el fichero INFO2:
+
+![Captura 8](<capturas/Pablo/2026-12-02 09_27_45-ArchivosEliminados8 - Autopsy 4.23.1.png>)
+
+Dc1.link, que estaba en el Escritorio como manufacturing amfetas at home.link. Aunque su extensión es .link, en realidad es un PDF. Autopsy lo marca como Extension Mismatch (capturas 11 y 12).
+Dc2, la carpeta My Documents\terrassa store. Contiene tres fotos del exterior de un edificio y un plano (store plane.gif) (capturas 9 y 10).
+
+Se enviaron a la papelera el 01/05/2013 hacia las 22:05 CEST.
+
 ### 4.2 Documentos y fotografías
 Documentos y fotografías relacionados con las presuntas conductas delictivas.
 
@@ -209,6 +231,20 @@ Documentos y fotografías relacionados con las presuntas conductas delictivas.
 ¿Existen? ¿Qué información permiten obtener?
 
 **Respuesta:**
+
+Con Autopsy 4.23.1 desde EXIF Metadata y Geolocation he encontrado 8 fotografías con metadatos (captura 1). Las 20 fotografías eliminadas del apartado 4.1 no tienen metadatos.
+
+He encontrado 3 fotografías en John\My Documents\mataro store, hechas con un móvil Samsung GT-I8190 el 4 de abril de 2013. Una de ellas, 20130404_102715.jpg, tiene coordenadas GPS (41,5326 / 2,4373) que la sitúan en el centro de Mataró (capturas 2 y 3).
+
+He encontrado otras 3 fotografías en la carpeta terrassa store de la papelera de John, hechas con el mismo modelo de móvil el 29 de marzo de 2013. Ninguna tiene coordenadas GPS.
+
+He encontrado 1 fotografía en la caché de Internet de John (emcdda_building[1].jpg, cámara Nikon D300) y 1 en la de Jessy (Scan_Pic0005[1].jpg, dispositivo HP). Son imágenes de páginas web visitadas.
+
+Por tanto, las fotografías de las carpetas de los almacenes, ambas de la cuenta John, se hicieron con un mismo modelo de móvil, y una de ellas se tomó en Mataró.
+
+![Captura 1](<capturas/Pablo/2026-12-02 10_53_18-MetadatosFotos - Autopsy 4.23.1.png>)
+
+![Captura 2](<capturas/Pablo/2026-12-02 10_53_18-MetadatosFotos9 - Autopsy 4.23.1.png>)
 
 ### 4.4 Hojas de cálculo
 
