@@ -3,7 +3,7 @@ Antes de iniciar el análisis, calculé mediante Get-FileHash de PowerShell 5.1 
 
 Importante: esta captura demuestra la coincidencia entre originales y copia de trabajo. Para afirmar también que la imagen coincide con los valores de adquisición suministrados, debes cotejar los hashes con ese documento y anotar explícitamente el resultado. Incluye la captura como evidencia y transcribe los cuatro valores MD5 en una tabla o anexo.
 
-![hashes](capturas\gonzalo\hashes_imagen.png)
+![Hashes de los segmentos de la imagen](capturas/gonzalo/hashes_imagen.png)
 
 # Parte 1 · Análisis forense del sistema
 
@@ -234,15 +234,23 @@ Documentos y fotografías relacionados con las presuntas conductas delictivas.
 
 El archivo se encontró dentro del perfil de la cuenta John, en la ruta indicada abajo en cada hallazgo.
 
-**Respuesta:En la imagen forense se localizó el archivo coca.pdf, en la ruta /Documents and Settings/John/Desktop/coca.pdf. Se puede observar un tamaño lógico de 5.826.655 bytes. Por su ubicación, está asociado al perfil de la cuenta John, aunque esto no permite determinar quién lo creó o utilizó.
+**Respuesta:**
+
+Hallazgo D-01 — coca.pdf
+
+En la imagen forense se localizó el archivo coca.pdf, en la ruta /Documents and Settings/John/Desktop/coca.pdf. Se puede observar un tamaño lógico de 5.826.655 bytes. Por su ubicación, está asociado al perfil de la cuenta John, aunque esto no permite determinar quién lo creó o utilizó.
 
 El PDF es un artículo académico de 2010 titulado “Plantas de coca en Colombia”, publicado en la Revista de la Academia Colombiana de Ciencias. Trata sobre la taxonomía y distribución de especies cultivadas del género Erythroxylum en Colombia, y menciona los cultivos ilícitos y la botánica forense.
 
-He encontrado las marcas MAC de coca.pdf: modificado el 27/03/2013 a las 06:46:30 CET; creado, accedido y cambiado el 23/04/2013 a las 02:58:42 CEST. El hash SHA-256 es eb312cb66aa5ba35ebd59d8a99b2d46abc54408abddc396d1b593aa91f1dffb6; también consta el MD5 e69f1a346f981d322f4ab8105cc3d337.**
+Las marcas MAC de coca.pdf son: modificado el 27/03/2013 a las 06:46:30 CET; creado, accedido y cambiado el 23/04/2013 a las 02:58:42 CEST. El hash SHA-256 es eb312cb66aa5ba35ebd59d8a99b2d46abc54408abddc396d1b593aa91f1dffb6; también consta el MD5 e69f1a346f981d322f4ab8105cc3d337.
 
-Al revisar las imágenes asociadas al perfil de la cuenta John, localicé fotografías en las carpetas My Documents\My Pictures y My Documents\mataro store. A continuación describo las que considero relevantes, indicando su contenido visible y los metadatos encontrados. La ubicación dentro del perfil relaciona los archivos con esa cuenta, en total se encontraron 13 fotografias de las que se hablan de 5 de ellas.
+![coca.pdf en File Views, By Extension](capturas/gonzalo/coca_pdf.png)
+![Texto extraído de coca.pdf](capturas/gonzalo/coca_contenido.png)
+![Metadatos de coca.pdf](capturas/gonzalo/coca_datos.png)
 
-![fotos](capturas\gonzalo\fotos.png)
+Al revisar las imágenes asociadas al perfil de la cuenta John, localicé fotografías en las carpetas My Documents\My Pictures y My Documents\mataro store. A continuación describo las que considero relevantes, indicando su contenido visible y los metadatos encontrados. La ubicación dentro del perfil relaciona los archivos con esa cuenta, en total se encontraron 13 fotografías, de las que se describen 8.
+
+![Fotografías del perfil de John](capturas/gonzalo/fotos.png)
 
 Hallazgo F-01 — coca.jpg. La vista previa muestra un polvo blanco junto a un objeto que parece una pajita. Es una descripción visual: la imagen no permite confirmar qué sustancia aparece.
 Ruta: /img_AFI_W.E01/Documents and Settings/John/My Documents/My Pictures/coca.jpg
@@ -250,8 +258,8 @@ Tamaño: 5.777 bytes.
 Marcas MAC: modificado el 27/03/2013 a las 06:19:58 CET; accedido el 01/05/2013 a las 22:04:18 CEST; creado y cambiado el 23/04/2013 a las 02:59:26 CEST.
 Hashes: MD5 1ffb5afbe2990760fd1b504386593f95; SHA-256 061c9e9cef4e2f62ddf8ab1e25e7f665037890119f958d385868d752832148c0.
 
-![](capturas\gonzalo\coca_polvo.png)
-![](capturas\gonzalo\coca_polvo_metadatos.png)
+![coca.jpg](capturas/gonzalo/coca_polvo.png)
+![Metadatos de coca.jpg](capturas/gonzalo/coca_polvo_metadatos.png)
 
 Hallazgo F-02 — Maria en negocio Jorge.jpg. La vista previa muestra a una persona inclinada sobre una superficie donde se aprecia una línea de polvo blanco, usando un objeto que parece una pajita. La imagen no permite confirmar la sustancia ni identificar a la persona.
 Ruta: /img_AFI_W.E01/Documents and Settings/John/My Documents/My Pictures/Maria en negocio Jorge.jpg
@@ -259,8 +267,8 @@ Tamaño: 5.083 bytes.
 Marcas MAC: modificado el 27/03/2013 a las 06:38:30 CET; accedido el 01/05/2013 a las 22:05:07 CEST; creado y cambiado el 23/04/2013 a las 02:59:26 CEST.
 Hashes: MD5 18f5a99105c58f8a71a3405562d2eafa; SHA-256 b2412594f86335be25a83db0ee9ecaf576f9182a322fe69581ece2ccd4d6911f.
 
-![](capturas\gonzalo\datos_esnifar_coca.png)
-![](capturas\gonzalo\esnifar_coca.png)
+![Metadatos de Maria en negocio Jorge.jpg](capturas/gonzalo/datos_esnifar_coca.png)
+![Maria en negocio Jorge.jpg](capturas/gonzalo/esnifar_coca.png)
 
 Hallazgo F-03 — fabricando coca 4.jpg. La vista previa muestra una tabla titulada “Derivados de la hoja de la coca”, con filas para distintas sustancias y columnas sobre forma de consumo y efectos.
 Ruta: /img_AFI_W.E01/Documents and Settings/John/My Documents/My Pictures/fabricando coca 4.jpg
@@ -268,8 +276,8 @@ Tamaño: 12.608 bytes.
 Marcas MAC: modificado el 27/03/2013 a las 06:43:30 CET; accedido, creado y cambiado el 23/04/2013 a las 02:59:26 CEST.
 Hash SHA-256: 7c6dffced23041315aa7fb9e3ac90e2f3934e1430d819eebb135ee9d634c3b63.
 
-![](capturas\gonzalo\fabricando_coca.png)
-![](capturas\gonzalo\fabricando_metadatos.png)
+![fabricando coca 4.jpg](capturas/gonzalo/fabricando_coca.png)
+![Metadatos de fabricando coca 4.jpg](capturas/gonzalo/fabricando_metadatos.png)
 
 Hallazgo F-04 — 20130404_102702.jpg. La vista previa muestra la fachada de un inmueble con una puerta metálica y ventanas. La imagen, por sí sola, no demuestra que allí se realizara una actividad delictiva ni confirma la ubicación del inmueble.
 Ruta: /img_AFI_W.E01/Documents and Settings/John/My Documents/mataro store/20130404_102702.jpg
@@ -278,7 +286,8 @@ Tamaño lógico: 3.529.432 bytes.
 Marcas MAC: modificado el 04/04/2013 a las 19:27:02 CEST; accedido, creado y cambiado el 23/04/2013 a las 02:58:06 CEST.
 Hashes: MD5 a2fc7b3b4276bcebddd25b1bdfa534c8; SHA-256 6468370dd5ccf12011e70de813154b6dec2b1b94b7145997ec0f26ad9ca97a1e.
 
-![](capturas\gonzalo\lugar.png)
+![20130404_102702.jpg](capturas/gonzalo/lugar.png)
+![Metadatos de 20130404_102702.jpg](capturas/gonzalo/lugar_metadatos.png)
 
 Hallazgo F-05 — store plane.jpg
 La vista previa muestra un plano de una vivienda o local, con varias estancias y divisiones interiores.
@@ -289,8 +298,8 @@ La vista previa muestra un plano de una vivienda o local, con varias estancias y
 - Hash MD5: 7300f60364f28bc5ea67e96b1e1fed24
 - Hash SHA-256: af1127b988f92ec20d9763d814bf646c13a989306ad28828db0610fbe9c1c92
 
-![](capturas\gonzalo\planos_metadatos.png)
-![](capturas\gonzalo\planos.png)
+![Metadatos de store plane.jpg](capturas/gonzalo/planos_metadatos.png)
+![store plane.jpg](capturas/gonzalo/planos.png)
 
 Hallazgo F-06 — Mosaico de mapa en la caché de John
 En la caché de Internet asociada al perfil de John se localizó un archivo PNG que muestra un fragmento de mapa. La ruta y el nombre indican que se trata de un mosaico almacenado en caché, no de un mapa completo. La captura no permite determinar qué lugar representa ni qué búsqueda o actividad llevó a visualizarlo.
@@ -302,18 +311,18 @@ En la caché de Internet asociada al perfil de John se localizó un archivo PNG 
 - MD5: 1663fee0bdd38ea2aa1e872804c4d659
 - SHA-256: 78d825ca74cc68a18bf3034152a7a1122013b78394f271136f37c22b520e1561
 
-![](capturas\gonzalo\mapa.png)
-![](capturas\gonzalo\metadatos_mapa.png)
+![Mosaico de mapa en la caché](capturas/gonzalo/mapa.png)
+![Metadatos del mosaico de mapa](capturas/gonzalo/metadatos_mapa.png)
 
 Hallazgo F-07 — almacen_mataro.jpg
 Al revisar los 20 elementos de $OrphanFiles localicé Almacen mataro 3.jpg. La imagen muestra plantas bajo iluminación artificial en un espacio interior; visualmente podrían ser plantas de cannabis, pero no puedo confirmar la especie solo a partir de la fotografía. Por su contenido aparente, la considero relevante para investigar una posible actividad relacionada con drogas, aunque por sí sola no demuestra un cultivo ilícito ni quién lo habría realizado.
 
-Lo he visto en /img_AFI_W.E01/$OrphanFiles/Almacen mataro 3.jpg. El nombre del archivo incluye “mataro”, pero no basta para establecer dónde se tomó la fotografía. Se puede obervar que indica que la asignación del nombre y de los metadatos está Unallocated; por eso la documento como un archivo huérfano/no asignado.
+Lo he visto en /img_AFI_W.E01/$OrphanFiles/Almacen mataro 3.jpg. El nombre del archivo incluye “mataro”, pero no basta para establecer dónde se tomó la fotografía. Autopsy indica que la asignación del nombre y de los metadatos figura como Unallocated; por eso la documento como un archivo huérfano/no asignado.
 
 El tamaño lógico es 14.399 bytes. Las marcas son: modificado el 27/03/2013 a las 06:39:26 CET; accedido, creado y cambiado el 19/06/2013 a las 04:11:24 CEST. El MD5 es 07e03d5971f5b5a6433a13565cac407d y el SHA-256 es 9e75a74404967693442b99278fcce969ddc4f7046903e3fc449b537960e93394.
 
-![](capturas\gonzalo\almacen_mataro.png)
-![](capturas\gonzalo\almacen_metadatos.png)
+![Almacen mataro 3.jpg](capturas/gonzalo/almacen_mataro.png)
+![Metadatos de Almacen mataro 3.jpg](capturas/gonzalo/almacen_metadatos.png)
 
 Hallazgo F-08 — fiesta Jorge.jpg
 En la vista se muestra varias líneas de polvo blanco sobre una superficie.
@@ -322,9 +331,11 @@ En la vista se muestra varias líneas de polvo blanco sobre una superficie.
 - Tamaño lógico: 8.905 bytes.
 - Estado: la asignación del nombre y de los metadatos figura como Unallocated.
 - Marca MAC visible: modificado el 27/03/2013 a las 06:20:20 CET. Las otras marcas no se ven en las capturas.
-- Hash:SHA-256:bd87c563633f99998dc3956239afcf2b3ea8d19dd8f65e6f483c1bc8ca27166e, MD5: c6661d1558b767f31c1f65242af95118.
-![](capturas\gonzalo\coca_jhon.png)
-![](capturas\gonzalo\coca_metadatos.png)
+- SHA-256: bd87c563633f99998dc3956239afcf2b3ea8d19dd8f65e6f483c1bc8ca27166e; MD5: c6661d1558b767f31c1f65242af95118.
+
+![Listado de $OrphanFiles](capturas/gonzalo/coca.png)
+![fiesta Jorge.jpg](capturas/gonzalo/coca_jhon.png)
+![Metadatos de fiesta Jorge.jpg](capturas/gonzalo/coca_metadatos.png)
 
 ### 4.3 Metadatos de las fotografías
 ¿Existen? ¿Qué información permiten obtener?
@@ -463,15 +474,17 @@ Como limitaciones: que dos hojas estén en el perfil de John y que otra esté en
 
 ### 4.5 Ficheros comprimidos
 
-**Respuesta:Hallazgo C-01 — data1.cab
+**Respuesta:**
+
+Hallazgo C-01 — data1.cab
 - Ruta: /img_AFI_W.E01/Program Files/InstallShield Installation Information/{3108C217-BE83-42E4-AE9E-A56A2A92E549}/data1.cab
 - Tipo y tamaño: archivo CAB; Autopsy muestra el tipo MIME application/octet-stream y un tamaño de 2.500.826 bytes.
 - Marcas MAC: modificado el 28/01/2011 a las 05:22:52 CET; accedido, creado y cambiado el 23/04/2013 a las 02:50:51 CEST.
 - MD5: 89a250963d1d81663230e6447edc9db1
-- SHA-256: 2e4880498ed8190d8bb3000f846f893343fd689b38e93e0c1ef5d774ca1b49f7**
+- SHA-256: 2e4880498ed8190d8bb3000f846f893343fd689b38e93e0c1ef5d774ca1b49f7
 
-![Logo de ejemplo](capturas\gonzalo\comprimido_jhon.png)
-![Logo de ejemplo](capturas\gonzalo\metadatos_comprimido.png)
+![Comprimido data1.cab](capturas/gonzalo/comprimido_jhon.png)
+![Metadatos del comprimido data1.cab](capturas/gonzalo/metadatos_comprimido.png)
 
 ### 4.6 Ficheros protegidos con contraseña
 ¿Has localizado alguno? ¿Has podido acceder a su contenido?
@@ -500,14 +513,16 @@ Historial, direcciones favoritas, búsquedas y otros rastros disponibles.
 ## 5. Otras posibles conductas delictivas
 ¿Has localizado hallazgos relacionados con otro posible tipo de conducta delictiva? Si es así, descríbelos, documenta su localización e indica qué actuaciones plantearías en el supuesto del caso. Puedes usar como guía los apartados de la pregunta 4.
 
-**Respuesta:En File Views → File Types → By Extension → Archives encontré un archivo comprimido llamado pedofilia.zip.Este archivo está en la ruta /img_AFI_W.E01/Documents and Settings/Ian/My Documents/My Pictures/pedofilia.zip, dentro del perfil de la cuenta Ian, y que su tamaño es 8.899.826 bytes.
+**Respuesta:**
 
-He encontrado muestra como marcas visibles en la captura: modificado el 28/03/2013 a las 05:33:36 CET y accedido el 23/04/2013 a las 04:08:37 CEST.Este es el hash md5:a54529c01bf3a24963ded1fa74579de5 y este el sha256:34ce197333d7bd4b5b971039c16adfe36f252880e0c4124bcad4b2f8e119149d.**
+En File Views → File Types → By Extension → Archives encontré un archivo comprimido llamado pedofilia.zip. Este archivo está en la ruta /img_AFI_W.E01/Documents and Settings/Ian/My Documents/My Pictures/pedofilia.zip, dentro del perfil de la cuenta Ian, y que su tamaño es 8.899.826 bytes.
 
-![](capturas\gonzalo\ian-pedofilia.png)
+Las marcas visibles en la captura son: modificado el 28/03/2013 a las 05:33:36 CET y accedido el 23/04/2013 a las 04:08:37 CEST. El MD5 es a54529c01bf3a24963ded1fa74579de5 y el SHA-256 es 34ce197333d7bd4b5b971039c16adfe36f252880e0c4124bcad4b2f8e119149d.
+
+![Archivo comprimido en el perfil de Ian](capturas/gonzalo/ian-pedofilia.png)
 
 Hallazgo — Imagen almacenada en la caché de Jessy
-He encontrado muestras el archivo mitele_MDSIMA20111118_0577_13[1].jpg en los archivos temporales de Internet del perfil de Jessy. La vista previa muestra el logotipo de mitele. Esto documenta una imagen almacenada en esa caché.
+He encontrado el archivo mitele_MDSIMA20111118_0577_13[1].jpg en los archivos temporales de Internet del perfil de Jessy. La vista previa muestra el logotipo de mitele. Esto documenta una imagen almacenada en esa caché.
 - Ruta: /img_AFI_W.E01/Documents and Settings/Jessy/Local Settings/Temporary Internet Files/Content.IE5/05O98JOH/mitele_MDSIMA20111118_0577_13[1].jpg
 - Cuenta asociada: He visto a jessy en OS Account. La relación es con esa cuenta del sistema.
 - Tamaño lógico: 2.910 bytes.
@@ -515,12 +530,12 @@ He encontrado muestras el archivo mitele_MDSIMA20111118_0577_13[1].jpg en los ar
 - MD5: 886c52df687d922a58afac403f425ce7
 - SHA-256: 8c1d6548a01a8da6dd53fe7310d656dab78a8d3e8f431060fdc91e3fe3797ce4
 
-![](capturas\gonzalo\mitele.png)
-![](capturas\gonzalo\metadatos_mitele.png)
+![Archivo mitele](capturas/gonzalo/mitele.png)
+![Metadatos de mitele](capturas/gonzalo/metadatos_mitele.png)
 
 Al revisar las imágenes almacenadas en la caché de Internet asociada al perfil de Jessy, localicé el archivo Rosa_MDSIMA20130306_0641_21[1].jpg. La vista previa muestra a una mujer en una imagen que parece proceder de una página de entretenimiento o información. En las capturas revisadas no he observado contenido que permita relacionar este archivo con otra conducta delictiva; por ello, lo consigno como un elemento de caché revisado, no como indicio de delito. Su presencia en la carpeta temporal de Jessy lo relaciona con esa cuenta del sistema, pero no identifica a la persona que utilizó el equipo ni demuestra quién vio la imagen.
 
 Datos de localización y verificación: ruta /img_AFI_W.E01/Documents and Settings/Jessy/Local Settings/Temporary Internet Files/Content.IE5/ONAJYTEX/Rosa_MDSIMA20130306_0641_21[1].jpg; tamaño 4.126 bytes. Autopsy muestra las marcas de modificación, acceso, creación y cambio el 23/04/2013 a las 04:23:42 CEST. El MD5 es 0303eb43cc2d1c6a27c1657996d1ef0e y el SHA-256 es e7a2fd43b55228db3f9b088449693af9a796e88cda5527f05b6974602fd0f23b.
 
-![](capturas\gonzalo\telecinco.png)
-![](capturas\gonzalo\telecinco_metadatos.png)
+![Archivo telecinco](capturas/gonzalo/telecinco.png)
+![Metadatos de telecinco](capturas/gonzalo/telecinco_metadatos.png)
