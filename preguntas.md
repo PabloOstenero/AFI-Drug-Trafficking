@@ -5,6 +5,16 @@ Describe el entorno de trabajo que has elegido para realizar la actividad.
 
 **Respuesta:**
 
+Todos los miembros del grupo trabajamos con el mismo entorno, instalado en nuestros portátiles personales con Windows 11 Pro. Las herramientas son las mismas para todos, para que los resultados sean comparables:
+
+| Herramienta | Versión | Para qué la hemos usado |
+|---|---|---|
+| Autopsy | 4.23.1 | Abrir la imagen forense (`AFI_W.E01` a `AFI_W.E04`), explorar el sistema de ficheros, ver archivos eliminados, accesos directos, dispositivos USB y exportar listados y ficheros |
+| Registry Explorer | 2026.10.2 | Leer los hives del registro de la imagen (SYSTEM, SOFTWARE y SAM) para obtener los datos del sistema operativo, las cuentas de usuario y la zona horaria |
+| epochconverter.com | | Convertir las fechas guardadas en el registro (formato Unix) a fecha legible |
+
+El método ha sido siempre el mismo: la imagen se carga en Autopsy como fuente de datos, que la abre sin modificarla, y los hives del registro se exportan desde la imagen y se leen con Registry Explorer. Los ficheros relevantes se exportan solo para comprobar su contenido y su hash, y todas las fechas se indican en UTC porque es como las guarda el registro (Autopsy las muestra en hora de Madrid, por eso las convertimos).
+
 ---
 
 ## 2. Sistema operativo
@@ -204,6 +214,118 @@ Documentos y fotografías relacionados con las presuntas conductas delictivas.
 
 **Respuesta:**
 
+Hemos buscado hojas de cálculo en Autopsy 4.23.1 (File Views, By Extension, Documents, Office, y By MIME Type) y hemos exportado el listado con "Save Table as CSV" para trabajar con las rutas, las fechas y los hashes. Aparecen 13 ficheros `.xls` y no hay ningún `.xlsx`, `.ods` ni `.csv`. Además hemos revisado el listado de ficheros eliminados (582 entradas) y no contiene ninguna hoja de cálculo.
+
+![Listado de ficheros ofimáticos](capturas/luismi/captura44a.png)
+
+La captura `captura44a` es una imagen de apoyo con la tabla exportada de Autopsy (ruta, fechas, tamaño y hashes de cada fichero). Los datos completos están en el fichero `tablascsv.csv` de la carpeta de capturas y los que nos interesan se recogen en las tablas de más abajo.
+
+Diez de los trece son plantillas de Windows y las descartamos: cinco `excel.xls` y cinco `excel4.xls`, uno en la carpeta `Templates` de cada perfil (Default User, Ian, Jessy y John) y otro en `WINDOWS\system32\config\systemprofile`. Los cinco `excel.xls` tienen el mismo hash MD5 (`8c488fa7aae7091b4ac726679bee3088`) y los cinco `excel4.xls` otro igual entre ellos (`79bb371793849c47a92bbd86fbc10ffe`), todos con fecha de modificación del 14/04/2008 y creados el 18/04/2013, cuando Windows creó cada perfil (entre las 15:11 y las 15:22 UTC). Que sean idénticos en cinco perfiles distintos indica que no los ha creado ningún usuario.
+
+| Carpeta Templates de | Creados (UTC, 18/04/2013) | Ficheros |
+|---|---|---|
+| Default User | 15:11:17 | excel.xls (5.632 bytes) y excel4.xls (1.518 bytes) |
+| systemprofile | 15:17:02 | excel.xls y excel4.xls |
+| John | 15:18:50 | excel.xls y excel4.xls |
+| Jessy | 15:21:34 | excel.xls y excel4.xls |
+| Ian | 15:22:15 | excel.xls y excel4.xls |
+
+Quedan tres hojas que sí son de usuario. Las fechas están en UTC (Autopsy las muestra en hora de Madrid y las hemos convertido restando 2 horas en CEST y 1 en CET):
+
+| Fichero | Ruta | Cuenta | Tamaño (bytes) |
+|---|---|---|---|
+| Contactes.xls | `Documents and Settings\John\Desktop\` | John | 14.848 |
+| contrasenyas.xls | `Documents and Settings\John\My Documents\` | John | 24.064 |
+| Dc1.xls | `RECYCLER\S-1-5-21-1343024091-152049171-725345543-1004\` | Ian (RID 1004) | 323.584 |
+
+| Fichero | Modificado | Cambio MFT | Acceso | Creado |
+|---|---|---|---|---|
+| Contactes.xls | 28/03/2013 04:07:40 | 23/04/2013 00:58:27 | 23/04/2013 00:58:27 | 23/04/2013 00:58:27 |
+| contrasenyas.xls | 22/04/2013 23:34:22 | 23/04/2013 00:57:53 | 23/04/2013 00:57:53 | 23/04/2013 00:57:53 |
+| Dc1.xls | 01/03/2013 01:48:58 | 28/03/2013 03:09:54 | 28/03/2013 03:09:51 | 23/04/2013 02:12:47 |
+
+| Fichero | MD5 | SHA-256 |
+|---|---|---|
+| Contactes.xls | `84f9be74d345e59725a8c793e7370d8f` | `3bcb717c2dce638850e397de296fa6d37cb59e35312bcc93d7b43c37454fb2af` |
+| contrasenyas.xls | `0a76cd274e4f4750b69cc57a4aa9a5b0` | `6b3141cdc7414abefb54958a111d357ef4e4fac4a67dc739eda45e9c40e7a7ac` |
+| Dc1.xls | `8bf95bc38e190d29924815187bf67f88` | `48beaa0f327b48198204b938001a8c4f3c5dd952f3a9b170bb064e2bc41ff6ed` |
+
+Hemos exportado las tres hojas y hemos comprobado que el MD5 y el SHA-256 de las copias coinciden con los que calcula Autopsy sobre la imagen.
+
+Contactes.xls está protegida con contraseña: al intentar abrirla pide una clave (captura `captura44d`) y no hemos podido ver su contenido ni sus metadatos. Se trata en el apartado 4.6.
+
+![Contactes.xls protegida](capturas/luismi/captura44d.png)
+
+La captura `captura44d` muestra la petición de contraseña al abrir `Contactes.xls`.
+
+contrasenyas.xls contiene una lista de credenciales en texto claro: el usuario y la contraseña de dos direcciones de correo de Hotmail, de una cuenta de eBay y de una de un foro de motor. No reproducimos aquí las contraseñas. Está en la carpeta Mis documentos de la cuenta John.
+
+![Contenido de contrasenyas.xls](capturas/luismi/captura44c.png)
+
+La captura `captura44c` muestra el contenido de la hoja.
+
+Dc1.xls es el nombre que Windows XP da a un fichero cuando lo mueve a la papelera ("D" más la letra de la unidad más un número). Para saber cómo se llamaba antes hemos abierto el fichero `INFO2` de esa carpeta de la papelera, que guarda la ruta original y la fecha de borrado. La ruta original es `C:\Program Files\eMule\config\Emule Known.met.xls`. La fecha de borrado está en los 8 bytes `E0 7B 7A B8 61 2B CE 01` del registro (formato FILETIME de Windows); los pasamos a decimal (130089137947180000), a segundos Unix (1364440194) y con epochconverter.com dan el 28/03/2013 a las 03:09:54 UTC, que coincide con su fecha de cambio. Es decir, el fichero se borró de la carpeta de eMule hacia la papelera de la cuenta Ian ese día.
+
+![INFO2 y fecha de borrado](capturas/luismi/captura44e.png)
+
+La captura `captura44e` muestra la ruta original que guarda `INFO2` y la conversión de la fecha de borrado.
+
+![INFO2 en hexadecimal](capturas/luismi/captura44e2.png)
+
+La captura `captura44e2` muestra los bytes de la fecha de borrado en la vista hexadecimal de `INFO2` (posición `0x120`), seguidos del tamaño del fichero (`00 F0 04 00`, 323.584 bytes, el mismo de `Dc1.xls`) y del inicio de la ruta (`C:`).
+
+El contenido de Dc1.xls es una tabla con las columnas "Fitxer", "Hash del fitxer", "Tamany", "Data última escriptura", "Data última publicació", "Data última compartició" y "Bytes Uploaded". Corresponde a la lista de ficheros conocidos del programa eMule (un programa de intercambio de ficheros entre usuarios) exportada a una hoja de cálculo. Tiene decenas de entradas (en la captura se ven 51) y varias tienen bytes subidos, lo que indica que esos ficheros se compartieron con otros usuarios. Muchos de los nombres sugieren contenido de abuso sexual infantil; no los reproducimos en este documento.
+
+![Contenido de Dc1.xls](capturas/luismi/captura44b.png)
+
+La captura `captura44b` muestra el contenido de la hoja con la columna de nombres de fichero tapada por la naturaleza de esos nombres; se ven las cabeceras, los hashes, los tamaños, las fechas y los bytes subidos.
+
+Los metadatos internos de las hojas los hemos leído con LibreOffice (Archivo, Propiedades) sobre las copias exportadas:
+
+![Propiedades de Dc1.xls](capturas/luismi/captura44h1.png)
+
+La captura `captura44h1` muestra las propiedades de `Dc1.xls`: creada por el autor "14525" y modificada por "cfouz" el 28/02/2013 a las 17:48:56.
+
+![Propiedades de contrasenyas.xls](capturas/luismi/captura44h2.png)
+
+La captura `captura44h2` muestra las propiedades de `contrasenyas.xls`: creada por "cfouz" el 16/04/2013 a las 13:30:34 y modificada por "cfouz" el 22/04/2013 a las 15:34:21.
+
+| Fichero | Autor | Guardado por | Creación | Último guardado |
+|---|---|---|---|---|
+| Dc1.xls | 14525 | cfouz | 28/02/2013 17:48:56 | 28/02/2013 17:48:56 |
+| contrasenyas.xls | cfouz | cfouz | 16/04/2013 13:30:34 | 22/04/2013 15:34:21 |
+| Contactes.xls | no disponible (protegida) | | | |
+
+Las horas son las que muestra LibreOffice, que son una hora más que las que están guardadas en el fichero (en UTC serían 16:48:56 para `Dc1.xls`, y 12:30:34 y 14:34:21 para `contrasenyas.xls`).
+
+Dc1.xls lleva además como título y asunto "IEF Case - 432 12", que es un nombre típico de una exportación de una herramienta forense, por lo que pudo prepararse fuera de este equipo. En ambas hojas el usuario que la guardó es "cfouz", que no coincide con ninguna de las cuentas del sistema (John, Ian y Jessy), así que no podemos atribuir a ninguna de ellas la creación de los documentos. Además, las fechas internas de contrasenyas.xls (22/04/2013 como último guardado) no coinciden con la modificación del sistema de ficheros (22/04/2013 23:34:22 UTC) y no hemos podido explicar la diferencia: puede deberse a la zona horaria del equipo donde se editó el fichero o a que se copió desde otro soporte.
+
+Las tres hojas tienen una fecha de creación en este volumen distinta de la de modificación: Contactes.xls y contrasenyas.xls se crearon el 23/04/2013 entre las 00:57 y las 00:58 UTC pero se modificaron antes, y Dc1.xls se creó el 23/04/2013 a las 02:12:47 UTC y se modificó el 01/03/2013. Es lo que ocurre cuando un fichero se copia desde otro soporte, porque se conserva la fecha de modificación y la de creación es la de la copia. Para comprobarlo hemos mirado si hubo dispositivos USB conectados esos días.
+
+![Documentos recientes](capturas/luismi/captura44f.png)
+
+La captura `captura44f` muestra, en Recent Documents, el acceso directo `Emule Known.met.lnk`. Apunta a `F:\UOC\agaur\Emule Known.met.xls`, se accedió el 23/04/2013 a las 02:14:01 UTC (04:14:01 CEST) y está en `Documents and Settings\Ian\Recent`, es decir, lo abrió la cuenta Ian. Esa hoja no está en el disco analizado: se abrió desde la unidad F.
+
+![Contenido del acceso directo](capturas/luismi/captura44f2.png)
+
+La captura `captura44f2` muestra el contenido del acceso directo, que incluye el nombre de volumen KINGSTON y la ruta `F:\UOC\agaur\Emule Known.met.xls`.
+
+![Dispositivos USB en Autopsy](capturas/luismi/captura44g.png)
+
+La captura `captura44g` muestra los dispositivos USB conectados según Autopsy. Dos son de la marca Kingston: un Kingston Data Traveler 100 G2 de 8 GiB (identificador 001CC0C5FC16BC31E31F0025), conectado el 28/03/2013 a las 03:08:26 UTC, y un Kingston DataTraveler / Patriot Xporter (identificador 5B8802000100), conectado el 23/04/2013 a las 02:07:08 UTC (04:07:08 CEST).
+
+![Dispositivos USB en el registro](capturas/luismi/captura44g2.png)
+
+La captura `captura44g2` muestra la clave `USBSTOR` del registro, con las mismas dos memorias Kingston y sus marcas de tiempo: 28/03/2013 03:08:27 UTC y 23/04/2013 00:49:40 UTC. El dato del registro y el de Autopsy del 23/04 no coinciden en la hora, pero ambos son del mismo día y anteriores a la creación de las hojas en el volumen.
+
+![Unidades montadas](capturas/luismi/captura44g1.png)
+
+La captura `captura44g1` muestra `MountedDevices` en el registro: la letra F: figura como un medio extraíble (`STORAGE#RemovableMedia`), no como un disco fijo. Esta clave no guarda el modelo ni el número de serie, así que no podemos asegurar con ella cuál de las dos memorias fue la F:, aunque el nombre de volumen KINGSTON del acceso directo es compatible con las dos.
+
+Con estos datos, lo más probable es que las tres hojas se copiaran al equipo desde una memoria USB Kingston el 23/04/2013: la memoria de ese día se conectó poco antes de que se crearan en el volumen, y el acceso directo de la cuenta Ian muestra que el mismo día se abrió una hoja desde una unidad extraíble llamada KINGSTON. El 28/03/2013 la otra memoria Kingston se conectó a las 03:08:26 UTC, un minuto antes de que Dc1.xls pasara a la papelera (03:09:54 UTC) y dos antes del último inicio de sesión de John (03:10:49 UTC). Son hipótesis compatibles con las fechas; no probamos qué persona usó cada memoria.
+
+Como limitaciones: que dos hojas estén en el perfil de John y que otra esté en la papelera de Ian solo las relaciona con esas cuentas, no con una persona concreta, y la papelera indica en qué cuenta se borró el fichero pero no quién estaba usando el equipo. Además, Dc1.xls tiene una fecha de cambio (28/03/2013) anterior a su fecha de creación (23/04/2013), cosa poco habitual en NTFS, que apunta a que sus datos se copiaron desde otro volumen o a que el reloj del equipo se alteró, y no hemos podido resolverlo. Por último, Contactes.xls queda sin analizar hasta conseguir su contraseña.
+
 ### 4.5 Ficheros comprimidos
 
 **Respuesta:**
@@ -212,6 +334,18 @@ Documentos y fotografías relacionados con las presuntas conductas delictivas.
 ¿Has localizado alguno? ¿Has podido acceder a su contenido?
 
 **Respuesta:**
+
+Sí, hemos localizado un fichero protegido con contraseña entre las hojas de cálculo: `Contactes.xls`, que está en `Documents and Settings\John\Desktop\`, es decir, en el escritorio de la cuenta John. Es un fichero de 14.848 bytes, con MD5 `84f9be74d345e59725a8c793e7370d8f` y SHA-256 `3bcb717c2dce638850e397de296fa6d37cb59e35312bcc93d7b43c37454fb2af`. Se modificó por última vez el 28/03/2013 a las 04:07:40 UTC y se creó en este volumen el 23/04/2013 a las 00:58:27 UTC, dos fechas distintas que, como las otras dos hojas de usuario, son compatibles con una copia desde otro soporte (ver el apartado 4.4).
+
+Lo encontramos al exportar la hoja y abrirla en local: al intentarlo, el programa pide una contraseña antes de mostrar nada (captura `captura44d`), de modo que el contenido está cifrado y no se puede leer sin ella. Por la misma razón tampoco hemos podido obtener sus metadatos (autor, fecha de creación interna), que en las otras dos hojas sí aparecen.
+
+![Contactes.xls protegida](capturas/luismi/captura44d.png)
+
+La captura `captura44d` muestra la petición de contraseña al abrir `Contactes.xls`.
+
+Por tanto, no hemos podido acceder a su contenido. Por el nombre del fichero ("contactes" significa contactos en catalán) podría ser una agenda, pero es solo una suposición que no podemos comprobar mientras siga cifrado, y no lo damos como un hallazgo.
+
+Como actuaciones propuestas, y al disponer de autorización judicial para analizar el disco, probaríamos a abrir el fichero con las contraseñas que aparecen en el propio equipo (por ejemplo, las de la hoja `contrasenyas.xls` de la misma cuenta) y, si no funcionara, con diccionarios de palabras relacionadas con el caso, dejando constancia de cada intento. Hasta entonces el fichero queda sin analizar. Autopsy marca además otros resultados como "Encryption Detected" y "Encryption Suspected" (captura `captura44g`, árbol de Analysis Results), que habría que revisar para saber si alguno corresponde a otros ficheros protegidos.
 
 ### 4.7 Actividad de navegación por Internet
 Historial, direcciones favoritas, búsquedas y otros rastros disponibles.
